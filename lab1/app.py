@@ -13,8 +13,8 @@ mysql = MySQL(app)
 def register():
     if request.method == 'POST':
         username = request.form['username']
-        # password = generate_password_hash(request.form['password'])
-        password = request.form['password']
+        password = generate_password_hash(request.form['password'])
+        # password = request.form['password']
 
         cursor = mysql.connection.cursor()
         cursor.execute(
